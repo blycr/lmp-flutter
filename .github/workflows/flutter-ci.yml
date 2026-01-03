@@ -1,0 +1,19 @@
+name: Flutter CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - run: flutter --version
+      - run: cd flutter_app && flutter pub get
+      - run: cd flutter_app && flutter test --coverage
+      - run: cd flutter_app && flutter build web --dart-define=BASE_URL=http://localhost:8080/api/v1
+
